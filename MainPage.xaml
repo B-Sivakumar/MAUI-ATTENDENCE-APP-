@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AttendanceApp.MainPage"
+    BackgroundColor="#0F172A">
+
+    <Grid Padding="24">
+        <VerticalStackLayout Spacing="28" VerticalOptions="Center">
+
+          
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="SELECT YOUR ROLE"
+                    FontSize="13"
+                    TextColor="#94A3B8"
+                    HorizontalOptions="Center"
+                    CharacterSpacing="1.5"/>
+
+                <Label
+                    Text="Campus Connect"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+           
+            <Frame
+                CornerRadius="20"
+                Padding="18"
+                BackgroundColor="#1E293B"
+                HasShadow="True">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      VerticalOptions="Center">
+
+                    <Frame
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        CornerRadius="14"
+                        BackgroundColor="#2563EB"
+                        Padding="0">
+
+                        <Label
+                            Text="T"
+                            FontSize="22"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Frame>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Margin="14,0">
+
+                        <Label
+                            Text="Teacher"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Label
+                            Text="Manage attendance"
+                            FontSize="13"
+                            TextColor="#CBD5E1"/>
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="2"
+                        Text=">"
+                        FontSize="24"
+                        TextColor="#94A3B8"
+                        VerticalOptions="Center"/>
+                </Grid>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTeacherTapped"/>
+                </Frame.GestureRecognizers>
+            </Frame>
+
+           
+            <Frame
+                CornerRadius="20"
+                Padding="18"
+                BackgroundColor="#1E293B"
+                HasShadow="True">
+
+                <Grid ColumnDefinitions="Auto,*,Auto"
+                      VerticalOptions="Center">
+
+                    <Frame
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        CornerRadius="14"
+                        BackgroundColor="#7C3AED"
+                        Padding="0">
+
+                        <Label
+                            Text="S"
+                            FontSize="22"
+                            TextColor="White"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+                    </Frame>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Margin="14,0">
+
+                        <Label
+                            Text="Student"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+
+                        <Label
+                            Text="View attendance"
+                            FontSize="13"
+                            TextColor="#CBD5E1"/>
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="2"
+                        Text=">"
+                        FontSize="24"
+                        TextColor="#94A3B8"
+                        VerticalOptions="Center"/>
+                </Grid>
+
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnStudentTapped"/>
+                </Frame.GestureRecognizers>
+            </Frame>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

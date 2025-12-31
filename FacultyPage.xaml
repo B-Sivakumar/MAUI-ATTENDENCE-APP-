@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="AttendanceApp.FacultyPage"
+    BackgroundColor="#F5F7FA">
+
+    <Grid Padding="20" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+
+        <DatePicker x:Name="AttendanceDatepicker"
+                    TextColor="Black"
+                    FontAttributes="Bold"/>
+
+       
+        <Entry x:Name="SearchEntry"
+               Grid.Row="1"
+               Placeholder="Search by roll number or name"
+               TextColor="Black"
+               BackgroundColor="White"
+               TextChanged="OnSearchChanged"/>
+
+      
+        <CollectionView x:Name="StudentList" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="0,5" CornerRadius="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"/>
+                                <Label Text="{Binding RollNo}"
+                                       FontSize="12"
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+                            <CheckBox Grid.Column="1"
+                                      IsChecked="{Binding IsPresent}"
+                                      Color="#1E88E5"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3"
+                Text="Submit Attendance"
+                HeightRequest="50"
+                BackgroundColor="#1E88E5"
+                TextColor="White"
+                Clicked="OnSubmitClicked"/>
+    </Grid>
+</ContentPage>

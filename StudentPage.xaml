@@ -1,0 +1,44 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AttendanceApp.StudentPage"
+             BackgroundColor="#F5F7FA">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label x:Name="NameLabel"
+               FontSize="22"
+               FontAttributes="Bold"
+               TextColor="Black"/>
+
+        <Label x:Name="PercentLabel"
+               FontSize="14"
+               TextColor="Gray"/>
+
+        <CollectionView x:Name="AttendanceList">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="3"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame HeightRequest="90"
+                           CornerRadius="12"
+                           BackgroundColor="{Binding StatusColor}">
+                        <VerticalStackLayout
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <Label Text="{Binding Day}"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="{Binding DisplayDate}"
+                                   FontSize="12"
+                                   TextColor="White"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
